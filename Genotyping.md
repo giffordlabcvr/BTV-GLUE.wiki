@@ -5,7 +5,7 @@
 This page details the methodology applied to define genogroups and genotypes within BTV-GLUE, a GLUE project focused on the comparative genomics of bluetongue virus (BTV).
 
 
-#### 1\. Data Collection and Initial Sequence Processing
+### 1\. Data Collection and Initial Sequence Processing
 
 * * * * *
 
@@ -17,7 +17,7 @@ This page details the methodology applied to define genogroups and genotypes wit
 
 
 
-#### 2\. Segment Assignment and Reference Selection
+### 2\. Segment Assignment and Reference Selection
 
 * * * * *
 
@@ -43,7 +43,7 @@ This page details the methodology applied to define genogroups and genotypes wit
 
 
 
-#### 3\. Sequence Length Criteria for Segment Inclusion
+### 3\. Sequence Length Criteria for Segment Inclusion
 
 * * * * *
 
@@ -52,7 +52,7 @@ This page details the methodology applied to define genogroups and genotypes wit
 -   **Segment 10**: Due to the smaller proportion of the coding region, sequences need to be at least 80% of the segment master reference length.
 
 
-#### 4\. Alignment Construction
+### 4\. Alignment Construction
 
 
 * * * * *
@@ -70,7 +70,7 @@ This page details the methodology applied to define genogroups and genotypes wit
     -   This produced `BTV_OUTG_CODON` alignments (outgroup codon alignments) that were inspected and manually curated.
 
 
-#### 5\. Phylogenetic Tree Construction
+### 5\. Phylogenetic Tree Construction
 
 * * * * *
 
@@ -85,7 +85,7 @@ This page details the methodology applied to define genogroups and genotypes wit
 
 
 
-#### 6\. Genogroup and Genotype Demarcation
+### 6\. Genogroup and Genotype Demarcation
 
 * * * * *
 
@@ -111,7 +111,7 @@ This page details the methodology applied to define genogroups and genotypes wit
 
 
 
-#### 7\. Reference Sequence Selection
+### 7\. Reference Sequence Selection
 
 * * * * *
 
