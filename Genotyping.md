@@ -1,7 +1,3 @@
-### BTV-GLUE Genogroup and Genotype Definition Procedure
-
-* * * * *
-
 This page details the methodology applied to define genogroups and genotypes within BTV-GLUE, a GLUE project focused on the comparative genomics of bluetongue virus (BTV).
 
 
