@@ -1,105 +1,156 @@
-This page outlines the methodology used to define genogroups and genotypes in BTV-GLUE.
-
-### Data Collection
+### BTV-GLUE Genogroup and Genotype Definition Procedure
 
 * * * * *
 
--   **Sequence Collation**: All BTV sequences were collected from GenBank up to the date 30-06-2018.
--   **Exclusion of Sequences**: Certain sequences were manually excluded from the analysis. The accession numbers and reasons for exclusion are listed in:
+This page details the methodology applied to define genogroups and genotypes within BTV-GLUE, a GLUE project focused on the comparative genomics of bluetongue virus (BTV).
+
+
+#### 1\. Data Collection and Initial Sequence Processing
+
+* * * * *
+
+-   **Sequence Collation**: All BTV sequences were collated from GenBank as of the date 30-06-2018.
+
+-   **Exclusion of Sequences**: Certain sequences were manually excluded from the analysis based on specific criteria. The accession numbers of these sequences and the reasons for their exclusion are documented in the following file:
+
     -   `BTV-GLUE/tabular/formatted/sequences_to_exclude.txt`
 
-### Segment Assignment and Reference Sequences
+
+
+#### 2\. Segment Assignment and Reference Selection
 
 * * * * *
 
--   **Segment Assignment**: Each sequence was assigned to the correct segment using a combination of GenBank annotations and the BLAST-based `btvSegmentRecogniser` module.
--   **Master Reference Sequences**: The following reference sequences were used for each segment:
+-   **Segment Assignment Procedure**:
+
+    -   A combination of GenBank annotations and the BLAST-based `btvSegmentRecogniser` module was used to assign each sequence to its corresponding segment.
+-   **Master Reference Sequences**: The master reference sequences selected for each segment are as follows:
+
     -   Segment 1: JX680457
-    -   ...
+    -   Segment 2: JX680458
+    -   Segment 3: JX680459
+    -   Segment 4: JX680460
+    -   Segment 5: JX680461
+    -   Segment 6: JX680462
+    -   Segment 7: JX680463
+    -   Segment 8: JX680464
+    -   Segment 9: JX680465
     -   Segment 10: JX680466
--   **Outgroup Sequences**: The following outgroup sequences were used:
-    -   EHDV: AM744977-AM744986
-    -   PATAV: JQ070386-JQ070395
+-   **Outgroup Sequences**:
+
+    -   Epizootic Hemorrhagic Disease Virus (EHDV): AM744977-AM744986
+    -   Palyam Virus (PATAV): JQ070386-JQ070395
 
 
 
-### Sequence Length Criteria
-
-* * * * *
-
--   **Inclusion Criteria for Segments 1-9**: Sequences must be at least 90% of the segment master reference length to ensure coverage of the coding region.
--   **Segment 10 Inclusion Criteria**: Due to its smaller coding region proportion, sequences must be at least 80% of the segment master reference length.
-
-
-### Alignment Construction
+#### 3\. Sequence Length Criteria for Segment Inclusion
 
 * * * * *
 
--   **Nucleotide Alignment**: For each segment, a nucleotide alignment (`BTV_COMPL_SEG_NT`) was constructed using MAFFT v7.299b, containing the master reference and all non-excluded GenBank sequences.
--   **Protein Translation**: The nucleotide alignment was translated into an unaligned protein sequence for each coding region.
--   **Outgroup Integration**: Protein translations of outgroup sequences were included, followed by alignment using MAFFT v7.299b.
--   **Reverse Translation**: The aligned protein sequences were reverse-translated to nucleotide alignments using TBLASTN and GLUE's `blastFastaAlignmentImporter` pattern, resulting in `BTV_OUTG_CODON` alignments.
+-   **Segments 1-9**: Sequences must have a length of at least 90% of the segment master reference length to ensure the coding region is adequately captured.
+
+-   **Segment 10**: Due to the smaller proportion of the coding region, sequences need to be at least 80% of the segment master reference length.
 
 
-### Phylogenetic Tree Construction
+#### 4\. Alignment Construction
+
 
 * * * * *
 
--   **Tree Generation**: Phylogenetic trees were built using RAxML-NG v0.8.1 with the GTR+G+I model and 500 bootstrap replicates to generate Transfer Bootstrap Estimates (TBE).
--   **Tree Rerooting**:
-    -   Outgroups were used for rerooting in most cases, and then removed.
-    -   Midpoint rooting was used for segments 5, 8, 9, and 10 where outgroup rooting was unrealistic.
-    -   Segment 6 retained the EHDV sequence due to its unique characteristics.
+-   **Nucleotide Alignment**:
+
+    -   A nucleotide alignment (`BTV_COMPL_SEG_NT`) was constructed using MAFFT v7.299b (default settings) for each segment, incorporating the master reference sequence along with all non-excluded GenBank sequences.
+-   **Protein Translation and Outgroup Integration**:
+
+    -   Each sequence in the nucleotide alignment was translated into an unaligned protein sequence of its coding region.
+    -   Protein translations of the relevant outgroup sequences were combined and aligned using MAFFT v7.299b.
+-   **Reverse Translation to Nucleotide Alignment**:
+
+    -   The aligned protein sequences were reverse-translated back to nucleotide sequences using TBLASTN in GLUE's `blastFastaAlignmentImporter` pattern.
+    -   This produced `BTV_OUTG_CODON` alignments (outgroup codon alignments) that were inspected and manually curated.
 
 
-### Genogroup and Genotype Demarcation
+#### 5\. Phylogenetic Tree Construction
 
 * * * * *
 
--   **ClusterPicker Analysis**: ClusterPicker 1.2.5 was used to suggest genogroup and genotype demarcations, using the following settings:
+-   **Building Phylogenetic Trees**:
 
-    -   Transfer Bootstrap Threshold: 75%
-    -   Genetic Distance Strategy: "gap"
+    -   Phylogenetic trees were generated from these nucleotide alignments using RAxML-NG v0.8.1 with the GTR+G+I model and 500 bootstrap replicates.
+    -   The Transfer Bootstrap Estimate (TBE) method was employed for node support calculation (refer to <https://doi.org/10.1038/s41586-018-0043-0>).
+-   **Tree Rerooting and Outgroup Usage**:
+
+    -   Outgroups were generally used for tree rerooting, after which they were removed, except for segment 6, where the EHDV sequence was retained.
+    -   For segments 5, 8, 9, and 10, midpoint rooting was applied due to the unrealistic placement of outgroup rooting.
+
+
+
+#### 6\. Genogroup and Genotype Demarcation
+
+* * * * *
+
+-   **ClusterPicker Settings**:
+
+    -   ClusterPicker 1.2.5 was used to define genogroups and genotypes based on the following parameters:
+        -   **Transfer Bootstrap Threshold**: 75%
+        -   **Genetic Distance Strategy**: "gap"
 -   **Genetic Distance Thresholds**:
 
     -   Segment 1 Genogroup: p = 0.2
     -   Segment 2 Genogroup: p = 0.35
     -   Segment 2 Genotype: p = 0.22
-    -   (Other segment thresholds as specified in the text)
--   The genogroup and genotype definitions recreate groupings from the literature, with special attention to preserving the distinct grouping of serotypes.
+    -   Segment 3 Genogroup: p = 0.2
+    -   Segment 4 Genogroup: p = 0.2
+    -   Segment 5 Genogroup: p = 0.2
+    -   Segment 6 Genogroup: p = 0.33
+    -   Segment 7 Genogroup: p = 0.2
+    -   Segment 8 Genogroup: p = 0.2
+    -   Segment 9 Genogroup: p = 0.2
+    -   Segment 10 Genogroup: p = 0.2
+-   These thresholds were chosen to reflect groupings from the literature, ensuring that previously characterized serotypes align with one or two genotypes for segment 2.
 
 
-### Reference Sequence Selection
 
-* * * * *
-
--   **Manual Reference Selection**: Selected by Kiki to represent genetic diversity within each genogroup and genotype.
--   **Reference Files**: Detailed reference selections are provided in the following files:
-    -   `BTV-GLUE/tabular/formatted/Segment<X>RefList.txt` (where `<X>` is the segment number).
-
-### Segment Reference Phylogenies
-
-* * * * *
-
--   **Genotyping Codon Alignments**: Alignments were generated by retaining reference sequences for each segment.
--   **Phylogenetic Tree Construction**: Trees were created using RAxML 8.2.8 with the GTRGAMMAI model and 1000 bootstrap replicates.
--   **Rooting of Segment Reference Phylogenies**: Specific rooting strategies for each segment are as follows:
-    -   Segment 1: ["C", "D", "E"]
-    -   Segment 2: ["G", "J"]
-    -   (Detailed rooting information for all segments)
-
-
-### Automated Typing Process
+#### 7\. Reference Sequence Selection
 
 * * * * *
 
--   **Basis of Automated Typing**: The "genotyping codon alignments" and "segment reference phylogenies" serve as the foundation for automated typing on the website.
--   **Methodology**: Uses the Maximum Likelihood Clade Assignment method described in the GLUE Bioinformatics paper.
--   **Settings**:
-    -   Distance Scaling Exponent: -3.0
-    -   Distance Cutoff: Equal to the p-distance threshold mentioned above
-    -   Internal Distance Cutoff: 2x the distance cutoff
-    -   Clade Category Cutoff: 80%
+-   **Manual Selection of Reference Sequences**:
+    -   References were manually chosen by Kiki to capture the genetic diversity within each genogroup and genotype.
+-   **Reference Sequence Files**:
+    -   Detailed lists of reference sequences for each segment can be found in:
+        -   `BTV-GLUE/tabular/formatted/Segment<X>RefList.txt` (where `<X>` is the segment number).
 
+### 8\. Segment Reference Phylogenies
+
+* * * * *
+
+-   **Genotyping Codon Alignments**:
+
+    -   Genotyping codon alignments were created by retaining only the reference sequences from the outgroup codon alignments for each segment.
+-   **Tree Generation for Segment References**:
+
+    -   RAxML 8.2.8 was used with the GTRGAMMAI model and 1000 bootstrap replicates to generate the segment reference phylogenies.
+-   **Rooting of Segment Reference Phylogenies**:
+
+    -   The trees were rooted at internal nodes that separate specific genogroups, for example:
+        -   Segment 1: Rooted at ["C", "D", "E"]
+        -   Segment 2: Rooted at ["G", "J"]
+        -   Segment 3: Rooted at ["C", "D", "E"]
+        -   (Additional details for each segment as provided in the original text)
+
+### 9\. Automated Typing Process
+
+* * * * *
+
+-   **Automated Genotype Assignment**:
+    -   The genotyping codon alignments and segment reference phylogenies are the basis of the automated typing process available via the BTV-GLUE website.
+-   **Method Employed**:
+    -   This process uses the Maximum Likelihood Clade Assignment method described in the GLUE Bioinformatics paper.
+-   **Configuration Parameters**:
+    -   **Distance Scaling Exponent**: -3.0
+    -   **Distance Cutoff**: Equal to the p-distance threshold set earlier for each segment.
+    -   **Internal Distance Cutoff**: Twice the distance cutoff value.
+    -   **Clade Category Cutoff**: 80%
 
 * * * * *
