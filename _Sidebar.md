@@ -7,7 +7,7 @@
 5. **[Docker Installation](https://github.com/giffordlabcvr/BTV-GLUE/wiki/Docker-Installation)**
 6. **[Usage](https://github.com/giffordlabcvr/BTV-GLUE/wiki/Usage-Overview)**
 
-## BTV-GLUE
+## Core Project
 
 1. **[[Project Data]]**
 2. **[[MLCA Genotyping]]**
